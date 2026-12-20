@@ -2,7 +2,7 @@ namespace science_uncertainty;
 
 import std;
 import math;
-import .internal.core;
+import .internal.science_uncertainty_core;
 
 struct Uncertain {
     ok:    bool = false,
@@ -27,18 +27,18 @@ fn propagate_error(op: i64, x: f64, sx: f64, y: f64, sy: f64, rho: f64) -> Uncer
         return Uncertain { ok: false, rc: 2, .. };
     }
     if op == 0 {
-        return Uncertain { ok: true, rc: 0, value: x + y, sigma: core::quad_combine(sx, sy, rho) };
+        return Uncertain { ok: true, rc: 0, value: x + y, sigma: science_uncertainty_core::quad_combine(sx, sy, rho) };
     }
     if op == 1 {
-        return Uncertain { ok: true, rc: 0, value: x - y, sigma: core::quad_combine(sx, -sy, rho) };
+        return Uncertain { ok: true, rc: 0, value: x - y, sigma: science_uncertainty_core::quad_combine(sx, -sy, rho) };
     }
     if op == 2 {
-        return Uncertain { ok: true, rc: 0, value: x * y, sigma: core::quad_combine(y * sx, x * sy, rho) };
+        return Uncertain { ok: true, rc: 0, value: x * y, sigma: science_uncertainty_core::quad_combine(y * sx, x * sy, rho) };
     }
     if abs(y) < 1.0e-12 {
         return Uncertain { ok: false, rc: 3, .. };
     }
     let val = x / y;
-    let sig = core::quad_combine(sx / y, -x * sy / (y * y), rho);
+    let sig = science_uncertainty_core::quad_combine(sx / y, -x * sy / (y * y), rho);
     return Uncertain { ok: true, rc: 0, value: val, sigma: sig };
 }

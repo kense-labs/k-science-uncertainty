@@ -1,4 +1,4 @@
-namespace core;
+namespace science_uncertainty_core;
 
 import std;
 import math;
