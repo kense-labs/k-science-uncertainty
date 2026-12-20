@@ -1,6 +1,6 @@
 # k-science-uncertainty
 
-K1639 · 不确定度传播 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1639 · 不确定度传播 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 带相关系数的一阶高斯不确定度传播（加、减、乘、除），检验标准差非负与相关系数 [-1, 1]。
 
@@ -11,7 +11,7 @@ K1639 · 不确定度传播 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import science_uncertainty;`：
 
 ```sh
-k add kense-labs/k-science-uncertainty --version "^0.1.0"
+k add kense-labs/k-science-uncertainty --version "^0.1.1"
 k lock
 k audit
 ```
