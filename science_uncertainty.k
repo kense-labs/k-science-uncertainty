@@ -11,7 +11,7 @@ struct Uncertain {
     sigma: f64  = 0.0,
 }
 
-fn uncertainty_diagnostic(rc: i64) -> const u8[:] {
+inline fn uncertainty_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid operation code"; }
     if rc == 2 { return "invalid sigma or correlation"; }
@@ -19,7 +19,7 @@ fn uncertainty_diagnostic(rc: i64) -> const u8[:] {
 }
 
 // op: 0=add, 1=sub, 2=mul, 3=div
-fn propagate_error(op: i64, x: f64, sx: f64, y: f64, sy: f64, rho: f64) -> Uncertain {
+inline fn propagate_error(op: i64, x: f64, sx: f64, y: f64, sy: f64, rho: f64) -> Uncertain {
     if op < 0 || op > 3 {
         return Uncertain { ok: false, rc: 1, .. };
     }
